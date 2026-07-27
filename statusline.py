@@ -10,6 +10,15 @@ import sys
 from datetime import datetime
 
 
+def color_for_pct(pct: float) -> str:
+    if pct < 70:
+        return "\033[38;5;82m"
+    elif pct < 85:
+        return "\033[38;5;226m"
+    else:
+        return "\033[38;5;196m"
+
+
 def main():
     parser = argparse.ArgumentParser(description="Claude Code status line")
     parser.add_argument("--user-host", action="store_true")
@@ -99,12 +108,7 @@ def main():
     filled = usage_int * 20 // 100
     bar = "█" * filled + "░" * (20 - filled)
 
-    if usage_pct < 70:
-        ctx_color = "\033[38;5;82m"
-    elif usage_pct < 85:
-        ctx_color = "\033[38;5;226m"
-    else:
-        ctx_color = "\033[38;5;196m"
+    ctx_color = color_for_pct(usage_pct)
 
     if total_tokens > 1_000_000:
         token_display = f"{total_tokens / 1_000_000:.1f}M"
