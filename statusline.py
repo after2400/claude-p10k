@@ -31,6 +31,8 @@ def main():
     parser.add_argument("--context-pct", action="store_true")
     parser.add_argument("--tokens", action="store_true")
     parser.add_argument("--session-cost", action="store_true")
+    parser.add_argument("--five-hour", action="store_true")
+    parser.add_argument("--seven-day", action="store_true")
     parser.add_argument("--session-time", action="store_true")
     parser.add_argument("--date", action="store_true")
     parser.add_argument("--time", action="store_true")
@@ -56,6 +58,9 @@ def main():
     total_tokens = ctx.get("total_input_tokens") or data.get("totalTokens") or 0
     cost = data.get("cost") or {}
     total_cost = cost.get("total_cost_usd")
+    rate_limits = data.get("rate_limits") or {}
+    five_hour_pct = (rate_limits.get("five_hour") or {}).get("used_percentage")
+    seven_day_pct = (rate_limits.get("seven_day") or {}).get("used_percentage")
     repo = (data.get("workspace") or {}).get("repo")
     session = data.get("session") or {}
     session_ms = session.get("duration_ms") or data.get("sessionDurationMs")
@@ -135,6 +140,10 @@ def main():
         ctx_pieces.append(f"{token_display} tokens")
     if want(args.session_cost) and total_cost is not None:
         ctx_pieces.append(f"${total_cost:.2f}")
+    if want(args.five_hour) and five_hour_pct is not None:
+        ctx_pieces.append(f"{color_for_pct(five_hour_pct)}5h {round(five_hour_pct)}%{RESET}")
+    if want(args.seven_day) and seven_day_pct is not None:
+        ctx_pieces.append(f"{color_for_pct(seven_day_pct)}7d {round(seven_day_pct)}%{RESET}")
     if ctx_pieces:
         right_parts.append(" │ ".join(ctx_pieces))
 
