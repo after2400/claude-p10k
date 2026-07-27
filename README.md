@@ -46,6 +46,7 @@ user@hostname  .../Projects/repo  main  |  Sonnet 4.6  ████████�
 | `--context-bar`  | Visual block progress bar (20 chars)                      |
 | `--context-pct`  | Context usage percentage                                  |
 | `--tokens`       | Token count (e.g. `84.0K tokens`)                         |
+| `--session-cost` | Session cost in USD (e.g. `$0.42`)                        |
 | `--session-time` | Elapsed session duration                                  |
 | `--date`         | Current date (`YYYY-MM-DD`)                               |
 | `--time`         | Current time (`HH:MM:SS`)                                 |
