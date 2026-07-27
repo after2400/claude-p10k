@@ -43,7 +43,7 @@ def main():
     model = (data.get("model") or {}).get("display_name", "")
     ctx = data.get("context_window") or {}
     usage_pct = ctx.get("used_percentage") or data.get("usagePercent") or 0
-    total_tokens = ctx.get("input_tokens") or data.get("totalTokens") or 0
+    total_tokens = ctx.get("total_input_tokens") or data.get("totalTokens") or 0
     repo = (data.get("workspace") or {}).get("repo")
     session = data.get("session") or {}
     session_ms = session.get("duration_ms") or data.get("sessionDurationMs")
