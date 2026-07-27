@@ -93,11 +93,11 @@ def color_for_pct(pct: float) -> str:
 
 Add three rows to the Segments table in README.md:
 
-| Flag              | Description                              |
-| ----------------- | ----------------------------------------- |
-| `--session-cost`  | Session cost in USD (e.g. `$0.42`)        |
-| `--five-hour`     | 5-hour rate-limit usage % (Pro/Max only)  |
-| `--seven-day`     | 7-day rate-limit usage % (Pro/Max only)   |
+| Flag             | Description                              |
+| ---------------- | ---------------------------------------- |
+| `--session-cost` | Session cost in USD (e.g. `$0.42`)       |
+| `--five-hour`    | 5-hour rate-limit usage % (Pro/Max only) |
+| `--seven-day`    | 7-day rate-limit usage % (Pro/Max only)  |
 
 ## Out of scope
 
