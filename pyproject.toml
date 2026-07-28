@@ -1,6 +1,7 @@
 [tool.semantic_release]
 version_variables = ["statusline.py:__version__"]
 branch = "main"
+commit_message = "release: {version} [skip ci]"
 upload_to_pypi = false
 build_command = ""
 
@@ -12,9 +13,11 @@ minor_tags = ["feat"]
 patch_tags = ["fix", "perf", "refactor"]
 
 [tool.semantic_release.changelog]
+mode = "init"
+template_dir = ".semrel"
 exclude_commit_patterns = [
   "^style",
-  "^chore",
+  "^release",
 ]
 
 [tool.ruff]
