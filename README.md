@@ -46,6 +46,9 @@ user@hostname  .../Projects/repo  main  |  Sonnet 4.6  ████████�
 | `--context-bar`  | Visual block progress bar (20 chars)                      |
 | `--context-pct`  | Context usage percentage                                  |
 | `--tokens`       | Token count (e.g. `84.0K tokens`)                         |
+| `--session-cost` | Session cost in USD (e.g. `$0.42`)                        |
+| `--five-hour`    | 5-hour rate-limit usage % (Claude.ai Pro/Max only)        |
+| `--seven-day`    | 7-day rate-limit usage % (Claude.ai Pro/Max only)         |
 | `--session-time` | Elapsed session duration                                  |
 | `--date`         | Current date (`YYYY-MM-DD`)                               |
 | `--time`         | Current time (`HH:MM:SS`)                                 |

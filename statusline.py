@@ -10,6 +10,15 @@ import sys
 from datetime import datetime
 
 
+def color_for_pct(pct: float) -> str:
+    if pct < 70:
+        return "\033[38;5;82m"
+    elif pct < 85:
+        return "\033[38;5;226m"
+    else:
+        return "\033[38;5;196m"
+
+
 def main():
     parser = argparse.ArgumentParser(description="Claude Code status line")
     parser.add_argument("--user-host", action="store_true")
@@ -21,6 +30,9 @@ def main():
     parser.add_argument("--context-bar", action="store_true")
     parser.add_argument("--context-pct", action="store_true")
     parser.add_argument("--tokens", action="store_true")
+    parser.add_argument("--session-cost", action="store_true")
+    parser.add_argument("--five-hour", action="store_true")
+    parser.add_argument("--seven-day", action="store_true")
     parser.add_argument("--session-time", action="store_true")
     parser.add_argument("--date", action="store_true")
     parser.add_argument("--time", action="store_true")
@@ -44,6 +56,11 @@ def main():
     ctx = data.get("context_window") or {}
     usage_pct = ctx.get("used_percentage") or data.get("usagePercent") or 0
     total_tokens = ctx.get("total_input_tokens") or data.get("totalTokens") or 0
+    cost = data.get("cost") or {}
+    total_cost = cost.get("total_cost_usd")
+    rate_limits = data.get("rate_limits") or {}
+    five_hour_pct = (rate_limits.get("five_hour") or {}).get("used_percentage")
+    seven_day_pct = (rate_limits.get("seven_day") or {}).get("used_percentage")
     repo = (data.get("workspace") or {}).get("repo")
     session = data.get("session") or {}
     session_ms = session.get("duration_ms") or data.get("sessionDurationMs")
@@ -99,12 +116,7 @@ def main():
     filled = usage_int * 20 // 100
     bar = "█" * filled + "░" * (20 - filled)
 
-    if usage_pct < 70:
-        ctx_color = "\033[38;5;82m"
-    elif usage_pct < 85:
-        ctx_color = "\033[38;5;226m"
-    else:
-        ctx_color = "\033[38;5;196m"
+    ctx_color = color_for_pct(usage_pct)
 
     if total_tokens > 1_000_000:
         token_display = f"{total_tokens / 1_000_000:.1f}M"
@@ -126,6 +138,12 @@ def main():
         ctx_pieces.append(f"{ctx_color}{usage_int}%{RESET}")
     if want(args.tokens):
         ctx_pieces.append(f"{token_display} tokens")
+    if want(args.session_cost) and total_cost is not None:
+        ctx_pieces.append(f"${total_cost:.2f}")
+    if want(args.five_hour) and five_hour_pct is not None:
+        ctx_pieces.append(f"{color_for_pct(five_hour_pct)}5h {round(five_hour_pct)}%{RESET}")
+    if want(args.seven_day) and seven_day_pct is not None:
+        ctx_pieces.append(f"{color_for_pct(seven_day_pct)}7d {round(seven_day_pct)}%{RESET}")
     if ctx_pieces:
         right_parts.append(" │ ".join(ctx_pieces))
 
